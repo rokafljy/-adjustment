@@ -117,7 +117,7 @@ button.second:disabled{opacity:.4;cursor:default}
 .doc-bar .lg{font-size:24px}
 .doc-bar .sep{width:1px;height:16px;background:var(--line)}
 .doc-bar .no{margin-left:auto;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--mu)}
-.timer{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:800;color:var(--jeju);background:var(--jeju-l);border-radius:99px;padding:3px 10px}
+.timer{font-size:12.5px;font-weight:800;color:var(--jeju);background:var(--jeju-l);border-radius:99px;padding:3px 10px}
 .doc-strip{height:4px;flex:none;background:linear-gradient(90deg,var(--dz),var(--jeju));transition:background .3s}
 .doc.co-jeju .doc-strip{background:var(--jeju)}
 .doc.co-dz .doc-strip{background:var(--dz)}
@@ -147,7 +147,7 @@ button.second:disabled{opacity:.4;cursor:default}
 #coVal .lg{font-size:clamp(30px,3.6vh,42px)}
 #coVal.rolling .lg{opacity:.45;filter:grayscale(.6)}
 .val.set{animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
-.val.big{font-size:clamp(34px,4.4vw,72px);font-weight:900;min-height:clamp(76px,13vh,132px);line-height:1.05;word-break:keep-all;color:#c2cad8;text-align:center}
+.val.big{padding:6px 98px;white-space:nowrap;font-size:clamp(30px,3.9vw,72px);font-weight:900;min-height:clamp(64px,11vh,132px);line-height:1.05;word-break:keep-all;color:#c2cad8;text-align:center}
 .val.big.rolling{color:#667085;filter:blur(.6px)}
 .val.big.almost{color:var(--ink);filter:none;animation:throb .4s ease-in-out infinite}
 .val.big.final{filter:none;background:linear-gradient(180deg,var(--co),var(--co2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:reveal .55s cubic-bezier(.16,1.4,.4,1) both}
@@ -157,8 +157,25 @@ button.second:disabled{opacity:.4;cursor:default}
 .bigstamp{position:absolute;right:10px;bottom:8px;width:84px;height:84px;border-radius:50%;border:5px double var(--stamp);color:var(--stamp);font-weight:900;font-size:18px;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg) scale(0);opacity:0;background:rgba(255,255,255,.6)}
 .bigstamp.on{animation:bigIn .4s cubic-bezier(.2,1.7,.4,1) both}
 @keyframes bigIn{0%{transform:rotate(-40deg) scale(4);opacity:0}60%{transform:rotate(-9deg) scale(.9);opacity:1}100%{transform:rotate(-12deg) scale(1);opacity:.92}}
-.members{flex:1;min-height:0;display:flex;gap:10px;justify-content:center;align-items:center;overflow:hidden}
+.counter{flex:1;min-height:0;display:flex;flex-direction:column;border:1.5px solid #cfd6e4;border-radius:12px;overflow:hidden;background:#fff}
+.c-sign{flex:none;display:flex;align-items:center;gap:12px;padding:6px 12px;background:linear-gradient(90deg,var(--jeju),var(--dj));color:#fff;font-size:13px;font-weight:800}
+.c-name{font-size:14px;font-weight:900;letter-spacing:.06em}
+.c-call{margin-left:auto;display:flex;align-items:center;gap:8px}
+.c-call b{font-family:ui-monospace,Consolas,monospace;background:#0c1647;color:#ffd84d;border-radius:6px;padding:2px 10px;font-size:18px;letter-spacing:.12em;text-shadow:0 0 8px rgba(255,216,77,.7);min-width:52px;text-align:center}
+.c-call b.ding{animation:ding .5s steps(2) 3}
+@keyframes ding{50%{opacity:.15}}
+.c-wait b{font-size:15px}
+.members{flex:1;min-height:0;display:flex;gap:10px;justify-content:center;align-items:center;overflow:hidden;padding:8px 10px;background:repeating-linear-gradient(90deg,#fbfcfe 0 26px,#f6f8fc 26px 52px)}
 .members .empty{color:#b3bccb;font-size:13px;font-weight:700}
+.qt{height:100%;max-height:230px;aspect-ratio:1/1.08;background:#fff;border:1px solid #d5dcea;border-bottom:3px dashed #c5cffc;border-radius:8px 8px 0 0;box-shadow:0 8px 18px rgba(16,40,110,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:6px 10px;overflow:hidden}
+.qt.print{animation:qtPrint .7s steps(8) both}
+@keyframes qtPrint{from{transform:translateY(-102%)}}
+.qt small{font-size:10px;font-weight:800;color:var(--mu);letter-spacing:.06em}
+.qt em{font-style:normal;font-size:12px;font-weight:900;color:var(--jeju);letter-spacing:.06em;white-space:nowrap}
+.qt strong{font-size:clamp(40px,8vh,84px);font-weight:900;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.qt span{font-size:11px;font-weight:700;color:var(--mu);line-height:1.35}
+.qt-side{max-width:230px;font-size:clamp(13px,1.2vw,16px);font-weight:800;color:#344054;line-height:1.6;text-align:left}
+.qt-side b{color:var(--jeju)}
 .idc{height:100%;max-height:300px;aspect-ratio:1/1.42;background:#fff;border-radius:11px;border:1px solid #d5dcea;box-shadow:0 6px 14px rgba(16,40,110,.12);overflow:hidden;animation:cardIn .4s cubic-bezier(.2,1.5,.4,1) both;display:flex;flex-direction:column}
 .idc::before{content:"";display:block;height:9px;flex:none;background:linear-gradient(90deg,var(--co),var(--co2))}
 .idc .ph{flex:1;min-height:0;overflow:hidden;background:#eef1f7;margin:6px 6px 0;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:34px}
@@ -244,6 +261,12 @@ body.shake .app{animation:shake .42s linear}
 @keyframes shake{15%{transform:translate(-8px,5px)}30%{transform:translate(7px,-6px)}45%{transform:translate(-6px,-3px)}60%{transform:translate(6px,5px)}75%{transform:translate(-3px,2px)}}
 #confetti{position:fixed;inset:0;z-index:55;pointer-events:none}
 
+@media (max-height:840px){
+  .doc-title p,.qt small,.qt span{display:none}
+  .ap{grid-template-rows:auto 44px}.stamp{width:38px;height:38px;font-size:11px}
+  .doc-body{gap:8px;padding:10px 14px}.members{padding:6px 10px}
+  .announce .lg{font-size:32px}.idc .ph{margin:4px 4px 0}.idc .nm{padding:3px 2px 4px}
+}
 @media (max-width:1000px){
   body{overflow:auto}.app{height:auto;min-height:100vh}
   main{grid-template-columns:1fr}.stage{grid-template-columns:1fr}
@@ -260,7 +283,7 @@ body.shake .app{animation:shake .42s linear}
   <header>
     <div class="brand">
       <div class="brand-logos"><span class="ku">KU YOUNG MAKERS</span><span class="x">×</span><i class="lg lg-jeju"></i><span class="x">×</span><i class="lg lg-dz"></i></div>
-      <div class="brand-sub">2026 청년일경험사업 · 프로젝트형 성과공유회 · <b>발표 순서 추첨</b></div>
+      <div class="brand-sub">2026 미래내일일경험(프로젝트형) 성과공유회 · <b>발표 순서 추첨</b></div>
     </div>
     <div class="tools">
       <button class="tool" id="muteBtn" title="소리 켜기/끄기 (M)">🔊 소리</button>
@@ -289,14 +312,13 @@ body.shake .app{animation:shake .42s linear}
         </div>
         <div class="mc-row"><i class="lg lg-bear bear"></i><div class="bubble" id="hint"></div></div>
         <div class="btn-row">
-          <button class="primary" id="drawBtn">▶ 전체 추첨 시작</button>
-          <button class="second" id="oneBtn" title="한 팀만 천천히 뽑기 (N)">한 팀씩 뽑기</button>
+          <button class="primary" id="drawBtn" title="Space">🎫 발표 순서 뽑기</button>
         </div>
       </div>
 
       <div class="info-col">
         <div class="doc panel" id="doc">
-          <div class="doc-bar"><i class="lg lg-dz"></i><span class="sep"></span><span>ERP 전자결재</span><span class="no" id="docNo"></span><span class="timer" id="timer">⏱ 0:00</span></div>
+          <div class="doc-bar"><i class="lg lg-dz"></i><span class="sep"></span><span>ERP 전자결재</span><span class="no" id="docNo"></span><span class="timer">대기 <b id="waitTop">0</b>팀</span></div>
           <div class="doc-strip"></div>
           <div class="doc-body">
             <div class="doc-top">
@@ -313,10 +335,12 @@ body.shake .app{animation:shake .42s linear}
               <div class="field"><label>팀명</label><div class="val big" id="nmVal"></div></div>
               <div class="bigstamp" id="bigStamp">발표<br />확정</div>
             </div>
-            <div class="members" id="members"></div>
+            <div class="counter">
+              <div class="c-sign"><span class="c-name">🔔 발표 창구</span><span class="c-call">호출 번호 <b id="callNo">--</b></span><span class="c-wait">대기 고객 <b id="waitCnt">0</b>팀</span></div>
+              <div class="members" id="members"></div>
+            </div>
             <div class="announce">
               <i class="lg lg-mega"></i><div class="mc" id="revMc"></div>
-              <div class="prog"><div class="prog-cap"><span>배정 진행률</span><b id="progPct">0 / 0</b></div><div class="prog-bar"><div class="prog-fill" id="progFill"></div></div></div>
             </div>
           </div>
         </div>
@@ -367,10 +391,8 @@ const TEAMS=/*__TEAMS_START__*/[
 const ASSETS=/*__ASSETS_START__*/{}/*__ASSETS_END__*/;
 
 /* ───── 연출 파라미터 ───── */
-const TOTAL_MS=54000;          // '전체 추첨'이 끝나는 목표 시간 (1분 이내)
-const MAX_AUTO_MS=6000;        // 전체 추첨 때 한 팀에 쓰는 최대 시간 (팀 수가 적을 때)
-const SINGLE_MS=7000;          // '한 팀씩 뽑기' 한 번에 걸리는 시간
-const FAKE_NAME_CHANCE=0.35;   // 한 팀씩 뽑을 때 다른 팀에 멈춘 척할 확률
+const DRAW_MS=3300;            // 한 팀 뽑는 데 걸리는 시간 (16팀 전체 추첨 시간 합계가 1분 이내)
+const LAST_MS=4500;            // 마지막 3팀은 조금 더 천천히
 const SPEED=Math.max(.2,parseFloat(new URLSearchParams(location.search).get("speed"))||1); // ?speed=3 → 리허설용 3배속
 const LS_KEY="kuym-jeju-douzone-order-v1";
 
@@ -394,7 +416,7 @@ const logo=(k)=>'<i class="lg lg-'+k+'"></i>';
 let active=[];      // 참석 팀 index
 let remaining=[];   // 아직 안 뽑힌 팀 index
 let result=[];      // 발표 순서대로 뽑힌 팀 index
-let busy=false, auto=false, stopReq=false, seq=0, muted=false, lastNew=-1, dialDeg=0;
+let busy=false, seq=0, muted=false, lastNew=-1, dialDeg=0;
 
 /* ───────── 사운드 (Web Audio, 외부 파일 없음) ───────── */
 let AC=null, master=null, noiseBuf=null;
@@ -518,7 +540,7 @@ function renderBoard(){
     else h+="<li><b>"+(i+1)+'</b><span class="wait">대기 중</span></li>';
   }
   $("board").innerHTML=h;$("boardCnt").textContent=result.length+" / "+N;
-  $("progPct").textContent=result.length+" / "+N;$("progFill").style.width=(N?result.length/N*100:0)+"%";
+  $("waitTop").textContent=remaining.length;$("waitCnt").textContent=remaining.length;
 }
 function renderPool(){
   const mk=(co,k)=>logo(k)+active.filter((i)=>TEAMS[i].co===co).map((i)=>'<span class="chip '+k+(remaining.includes(i)?"":" gone")+'">'+esc(TEAMS[i].name)+"</span>").join("");
@@ -527,21 +549,13 @@ function renderPool(){
   $("poolCnt").textContent="제주은행 "+j+" · 더존비즈온 "+d+" 남음";
 }
 function setBtn(){
-  const b=$("drawBtn"),o=$("oneBtn");
-  if(busy&&auto){b.disabled=stopReq;b.textContent=stopReq?"⏳ 이번 팀까지만…":"⏸ 일시정지";}
-  else if(busy){b.disabled=true;b.textContent="⏳ 추첨 중…";}
-  else if(remaining.length){b.disabled=false;b.textContent=result.length?"▶ 이어서 전체 추첨":"▶ 전체 추첨 시작";}
+  const b=$("drawBtn");
+  if(busy){b.disabled=true;b.textContent="⏳ 추첨 중…";}
+  else if(remaining.length){b.disabled=false;b.textContent=result.length?"🎫 다음 팀 뽑기":"🎫 발표 순서 뽑기";}
   else{b.disabled=false;b.textContent="🎬 엔딩 컷 보기";}
-  o.disabled=busy||!remaining.length;
   $("resetBtn").disabled=busy;$("setBtn").disabled=busy;
 }
 function refresh(){renderBoard();renderPool();setBtn();}
-
-/* 경과 시간 표시 */
-let tmStart=0,tmBase=0,tmTimer=null;
-function showTime(ms){const s=Math.floor(ms*SPEED/1000);$("timer").textContent="⏱ "+Math.floor(s/60)+":"+pad2(s%60);}
-function timerStart(){tmStart=performance.now();clearInterval(tmTimer);tmTimer=setInterval(()=>showTime(tmBase+performance.now()-tmStart),200);}
-function timerStop(){if(tmTimer){clearInterval(tmTimer);tmTimer=null;tmBase+=performance.now()-tmStart;showTime(tmBase);}}
 
 /* ───────── 저장 / 복원 (실수로 새로고침해도 순서 유지) ───────── */
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({n:TEAMS.length,active,result}));}catch(e){}}
@@ -561,8 +575,16 @@ function resetDoc(no){
   const co=$("coVal");co.className="val";co.textContent="추첨 대기";
   const nm=$("nmVal");nm.className="val big";nm.textContent="？？？";
   ["st1","st2","st3","bigStamp"].forEach((id)=>$(id).classList.remove("on"));
-  $("members").innerHTML='<span class="empty">팀이 확정되면 팀원이 소개됩니다</span>';
+  queueTicket(no,false);
 }
+// 빈 창구에는 은행 번호표를 보여줌
+function queueTicket(no,printing){
+  const next=no||result.length+1,left=remaining.length;
+  if(!left&&!no){$("members").innerHTML='<span class="empty">금일 발표 창구 업무가 마감되었습니다</span>';return;}
+  $("members").innerHTML='<div class="qt'+(printing?" print":"")+'"><small>KU YOUNG MAKERS 성과공유회</small><em>발표 창구 번호표</em><strong>'+pad2(next)+"</strong><span>"+(printing?"번호표 발급 중…":"대기 고객 "+left+"팀")+"</span></div>"+
+    '<div class="qt-side">'+(printing?"<b>"+next+"번</b> 고객님을<br />찾고 있습니다…<br />잠시만 기다려 주십시오.":"번호표를 뽑으면<br /><b>"+next+"번째 발표 팀</b>이 호출됩니다.<br />호출된 팀은 발표 창구로!")+"</div>";
+}
+function callNo(no){const c=$("callNo");c.textContent=pad2(no);c.classList.remove("ding");void c.offsetWidth;c.classList.add("ding");}
 function setCo(t,rolling){
   const co=$("coVal");co.innerHTML=logo(coKey(t));co.className="val"+(rolling?" rolling":" set");
   if(!rolling)$("doc").classList.add("co-"+coKey(t));
@@ -571,13 +593,13 @@ function memberCards(t){
   $("members").innerHTML=t.members.length?t.members.map((m,k)=>'<div class="idc" style="animation-delay:'+(.08+k*.09)+'s"><div class="ph">'+(m.p?'<img src="'+m.p+'" alt="">':"👤")+'</div><div class="nm">'+esc(m.n)+"</div></div>").join("")
     :'<span class="empty">'+esc(t.co)+" · "+esc(t.name)+"</span>";
 }
-function winLine(t,no){return "발표 "+no+"번 · "+t.name+" 팀 확정!";}
-function bearLine(t,no){return t.co==="제주은행"?no+"번 고객님! 발표 창구로 모실게요 🔍":no+"번 전표 결재 완료! 발표 준비해 주세요 🔍";}
+function winLine(t,no){return "띵동~ "+no+"번 고객님! "+t.name+" 팀, 발표 창구로 모시겠습니다";}
+function bearLine(t,no){return "찾았다! "+no+"번은 "+t.name+" 팀 🔍";}
 function fillDoc(t,no){   // 확정된 팀을 연출 없이 표시 (현황판 다시 보기 · 복원)
   resetDoc(no);setCo(t,false);
   const nm=$("nmVal");nm.textContent=t.name;nm.className="val big final";
   ["st1","st2","st3","bigStamp"].forEach((id)=>stamp(id,0));
-  memberCards(t);say(winLine(t,no),"win");
+  memberCards(t);say(winLine(t,no),"win");$("callNo").textContent=pad2(no);
 }
 
 /* ───────── 한 팀 추첨: 캡슐 섞기 → 낙하 → 자동 개봉 → 품의서 결재 ───────── */
@@ -587,8 +609,8 @@ async function drawOne(D,my){
   const alive=()=>my===seq;
   const no=result.length+1,ti=pick(remaining),t=TEAMS[ti],key=coKey(t);   // 완전 랜덤
   const dramatic=D>=4200,nm=$("nmVal");
-  lastNew=-1;resetDoc(no);$("ticket").classList.remove("print");void $("ticket").offsetWidth;$("ticket").classList.add("print");
-  lcd("No."+pad2(no)+" 추첨 중…");hint(pick(ROLL_LINES));say(no+"번째 발표 팀을 배정하는 중…");
+  lastNew=-1;resetDoc(no);queueTicket(no,true);$("ticket").classList.remove("print");void $("ticket").offsetWidth;$("ticket").classList.add("print");
+  lcd("No."+pad2(no)+" 추첨 중…");hint(pick(ROLL_LINES));say("번호표 발급 중… "+no+"번 고객님은 누구일까요?");
   document.body.classList.add("spinning");if(dramatic)document.body.classList.add("tension");
   dialDeg+=360+Math.random()*180;$("dial").style.transform="rotate("+dialDeg+"deg)";
   for(let i=0;i<5;i++)setTimeout(sRatchet,i*110/SPEED);
@@ -600,26 +622,18 @@ async function drawOne(D,my){
   const rollMs=D*.5,ticks=Math.max(8,Math.round(rollMs/(dramatic?150:100)));
   const wts=[];let wsum=0;for(let i=0;i<ticks;i++){const p=i/(ticks-1);const w=dramatic?.4+2.6*p*p*p:.7+1.3*p*p;wts.push(w);wsum+=w;}
   const kc=dramatic?Math.floor(ticks*.5):ticks;   // 천천히 뽑을 때는 소속을 먼저 공개
-  const sameCo=pool.filter((x)=>x.co===t.co&&x!==t);
-  const decoy=(!auto&&D>=6500&&sameCo.length&&Math.random()<FAKE_NAME_CHANCE)?pick(sameCo).name:null;
-  const cos=[{co:"제주은행"},{co:"더존비즈온"}];let prev="";
+    const cos=[{co:"제주은행"},{co:"더존비즈온"}];let prev="";
   for(let i=0;i<ticks;i++){
     const p=i/(ticks-1);
     if(i===kc){setCo(t,false);sBoom();hint(t.co+" 팀! 그렇다면 어느 팀…?!");pool=pool.filter((x)=>x.co===t.co);}
     else if(i<kc){if(both)setCo(cos[i%2],true);else $("coVal").textContent="조회 중…";}
     let s;
-    if(i===ticks-1)s=decoy||t.name;
+    if(i===ticks-1)s=t.name;
     else if(pool.length<2){const L=t.name.length,fx=Math.floor(p*L);s=t.name.slice(0,fx);for(let k=fx;k<L;k++)s+=pick(GLYPH);}   // 마지막 한 팀: 글자가 풀리는 연출
     else{do{s=pick(pool).name;}while(s===prev);}
     prev=s;nm.textContent=s;nm.className="val big "+(p>.6?"almost":"rolling");sTick(p);
     if(dramatic&&p>.6&&i%2===0)sHeart();
     await sleep(rollMs*wts[i]/wsum);if(!alive())return false;
-  }
-  if(decoy){
-    say("…어? "+decoy+" 팀?!","gasp");hint("어라…?! 잠깐만요!");sHeart();
-    await sleep(900);if(!alive())return false;
-    sError();shake();say("반려!! 다시 조회합니다…","gasp");
-    for(let i=0;i<6;i++){nm.textContent=i%2?decoy:t.name;sTick(.9);await sleep(80+i*40);if(!alive())return false;}
   }
 
   // 캡슐 낙하 → 자동 개봉
@@ -638,7 +652,7 @@ async function drawOne(D,my){
   flash();sBoom();stamp("st2",.05);stamp("st3",.2);stamp("bigStamp",.36);sStamp(.05);sStamp(.2);sStamp(.36);
   const last=!remaining.length;
   if(dramatic||last){sFanfare();confetti(last?260:150,false);if(dramatic)shake();}else{sDing();confetti(45,false);}
-  memberCards(t);t.members.forEach((_,k)=>sPop(.1+k*.09));
+  callNo(no);sChime();memberCards(t);t.members.forEach((_,k)=>sPop(.1+k*.09));
   say(winLine(t,no),"win");hint(bearLine(t,no));lcd(result.length+" / "+active.length+" 확정");
   refresh();
   setTimeout(()=>{cap.classList.add("hide");$("slot").classList.remove("glow");},320);
@@ -648,26 +662,14 @@ async function drawOne(D,my){
 function finishState(){
   if(!remaining.length&&result.length){lcd("금일 업무 마감");hint("모든 순서 확정! 발표 준비해 주세요 🎉");}
   else if(result.length){lcd(result.length+" / "+active.length+" 확정");}
-  else{lcd("READY");hint("발표 순서, 제가 찾아드릴게요! 🔍");}
+  else{lcd("READY");hint("번호표를 뽑아 주세요! 제가 찾아드릴게요 🔍");}
 }
-// 전체 추첨: 남은 팀을 연속으로, 1분 안에 끝냄 (마지막 3팀은 조금 더 천천히)
-async function autoRun(){
+// 한 팀씩 뽑기 (마지막 3팀은 소속을 먼저 공개하며 조금 더 천천히)
+async function drawRun(){
   if(busy||!remaining.length)return;
-  busy=true;auto=true;stopReq=false;ensureAudio();const my=++seq;setBtn();timerStart();
-  const n=remaining.length,wt=(i)=>(n-i<=3?1.6:1);let sum=0;for(let i=0;i<n;i++)sum+=wt(i);
-  const left=Math.max(12000,TOTAL_MS-tmBase*SPEED),unit=Math.min(left/sum,MAX_AUTO_MS);
-  for(let i=0;i<n;i++){
-    if(stopReq)break;
-    if(!(await drawOne(unit*wt(i),my)))return;
-  }
-  busy=false;auto=false;stopReq=false;timerStop();finishState();setBtn();
-}
-// 한 팀씩: 소속 먼저 공개 + 페이크까지 넣어 천천히
-async function singleRun(){
-  if(busy||!remaining.length)return;
-  busy=true;auto=false;ensureAudio();const my=++seq;setBtn();timerStart();
-  if(!(await drawOne(SINGLE_MS,my)))return;
-  busy=false;timerStop();finishState();setBtn();
+  busy=true;ensureAudio();const my=++seq;setBtn();
+  if(!(await drawOne(remaining.length<=3?LAST_MS:DRAW_MS,my)))return;
+  busy=false;finishState();setBtn();
 }
 // 현황판에서 다시 보기
 function showCard(i){if(busy)return;lastNew=-1;fillDoc(TEAMS[result[i]],i+1);}
@@ -703,18 +705,17 @@ function openSettings(){
 
 /* ───────── 시작 / 초기화 ───────── */
 function start(act,res){
-  ++seq;stopRattle();clearInterval(rainTimer);clearInterval(tmTimer);tmTimer=null;tmBase=0;showTime(0);
+  ++seq;stopRattle();clearInterval(rainTimer);
   active=act.slice();result=(res||[]).slice();remaining=active.filter((i)=>!result.includes(i));
-  busy=false;auto=false;stopReq=false;lastNew=-1;mixUntil=0;
+  busy=false;lastNew=-1;mixUntil=0;
   document.body.classList.remove("tension","spinning","shake");
   $("ending").classList.add("hide");$("cap").classList.add("hide");$("slot").classList.remove("glow");
-  if(result.length){const no=result.length;fillDoc(TEAMS[result[no-1]],no);hint(remaining.length?"이어서 추첨할 수 있어요 🔍":"");}
-  else{resetDoc(0);say("추첨을 시작하면 발표 순서가 여기에 공지됩니다");}
+  if(result.length){const no=result.length;fillDoc(TEAMS[result[no-1]],no);hint(remaining.length?"다음 번호표를 뽑아 주세요 🔍":"");}
+  else{resetDoc(0);$("callNo").textContent="--";say("번호표를 뽑으면 발표 창구 호출 안내가 나옵니다");}
   finishState();makeBalls(remaining.length);save();refresh();
 }
 
 $("drawBtn").addEventListener("click",mainAction);
-$("oneBtn").addEventListener("click",singleRun);
 $("board").addEventListener("click",(e)=>{const li=e.target.closest("li.on");if(li)showCard(+li.dataset.i);});
 $("resetBtn").addEventListener("click",()=>{if(busy)return;if(!result.length)return start(active);
   ask("정말 초기화할까요?\n지금까지 뽑은 발표 순서가 모두 지워져요.","초기화",()=>{start(active);});});
@@ -724,15 +725,14 @@ $("fullBtn").addEventListener("click",toggleFull);
 function toggleMute(){muted=!muted;if(master)master.gain.value=muted?0:1;$("muteBtn").textContent=muted?"🔇 음소거":"🔊 소리";}
 function toggleFull(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}catch(e){}}
 function mainAction(){
-  if(busy){if(auto&&!stopReq){stopReq=true;setBtn();}return;}
-  if(remaining.length)return autoRun();
+  if(busy)return;
+  if(remaining.length)return drawRun();
   showEnding();
 }
 document.addEventListener("keydown",(e)=>{
   if(!$("dlg").classList.contains("hide"))return;
   if(e.code==="KeyM")return toggleMute();
   if(e.code==="KeyF")return toggleFull();
-  if(e.code==="KeyN")return singleRun();
   if(e.code!=="Space"&&e.code!=="Enter")return;
   e.preventDefault();
   if(!$("ending").classList.contains("hide"))return $("ending").classList.add("hide");
